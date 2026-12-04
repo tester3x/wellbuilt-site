@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Download WBP for Android</title><style>body{margin:0;background:#101216;color:#edf0f4;font:18px/1.6 system-ui,sans-serif}main{max-width:620px;margin:48px auto;padding:24px}a{color:#edc36a}</style></head><body><main><h1>WBP for Android</h1><p id="status">Finding the latest WBP update…</p><p><a id="download" hidden>Download WBP</a></p><p>Install over your existing WBP app to update it. This link always checks for the newest published Android release.</p><p id="help" hidden>Unable to check automatically. <a href="https://github.com/tester3x/wellbuilt-site/releases">View available downloads</a> and choose the newest WBP Android release.</p><noscript><p>Enable JavaScript or <a href="https://github.com/tester3x/wellbuilt-site/releases">view available downloads</a>.</p></noscript></main><script>
+(async()=>{
+ try {
+  const response=await fetch('https://api.github.com/repos/tester3x/wellbuilt-site/releases?per_page=100',{cache:'no-store'});
+  if(!response.ok) throw new Error('Release lookup failed');
+  const releases=await response.json();
+  const candidates=releases.filter(r=>!r.draft&&!r.prerelease&&/^wbp-android-\d+$/.test(r.tag_name)).map(r=>({version:Number(r.tag_name.slice('wbp-android-'.length)),asset:r.assets.find(a=>a.name===`WBP-${r.tag_name.slice('wbp-android-'.length)}.apk`&&a.state==='uploaded')})).filter(r=>r.asset).sort((a,b)=>b.version-a.version);
+  if(!candidates.length) throw new Error('No Android release');
+  const latest=candidates[0];
+  const url=new URL(latest.asset.browser_download_url);
+  if(url.origin!=='https://github.com'||!url.pathname.startsWith('/tester3x/wellbuilt-site/releases/download/wbp-android-')) throw new Error('Unexpected download');
+  document.getElementById('status').textContent=`Downloading WBP build ${latest.version}. If the download does not start, tap below.`;
+  const link=document.getElementById('download');link.href=url.href;link.textContent=`Download WBP ${latest.version}`;link.hidden=false;
+  window.location.replace(url.href);
+ } catch(error) {
+  document.getElementById('status').textContent='The automatic download could not start.';
+  document.getElementById('help').hidden=false;
+ }
+})();
+</script></body></html>
