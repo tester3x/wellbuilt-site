@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WellBuilt practice pickup WBP-PRACTICE-0002</title>
+  <style>
+    * { box-sizing: border-box }
+    body { background: #f5f3ed; color: #202424; margin: 0; font: 1rem/1.45 system-ui, sans-serif }
+    main { width: min(100%, 44rem); margin: auto; padding: 1.2rem 1rem 2rem }
+    h1, h2, h3, p, dl, dd { margin: 0 }
+    h1 { font-size: clamp(1.6rem, 5vw, 2.1rem); letter-spacing: -.035em }
+    .intro { margin: .3rem 0 .9rem }
+    button, textarea { font: inherit }
+    button { border: 0; border-radius: .4rem; padding: .6rem 1rem; cursor: pointer }
+    .primary { background: #503b12; color: white; font-weight: 650; padding: .8rem 1.15rem }
+    .secondary { background: #e8e6df; color: #242720; margin-top: .4rem }
+    a { color: #594113; text-underline-offset: .16em }
+    :focus-visible { outline: 3px solid #086f8e; outline-offset: 3px }
+    form, article { background: white; border: 1px solid #cccac1; border-radius: .55rem; padding: 1rem; margin-top: 1rem }
+    label { display: block; font-weight: 650; margin-bottom: .2rem }
+    .hint { color: #464b46; font-size: .9rem; margin: .1rem 0 .5rem }
+    textarea { display: block; width: 100%; padding: .5rem; border: 1px solid #8c908a; border-radius: .3rem; min-height: 4.3rem; resize: vertical }
+    [role="status"] { margin-left: .5rem; font-size: .9rem; color: #394433 }
+    h2 { margin: .15rem 0 .25rem; font-size: 1.25rem }
+    h3 { margin-top: .9rem; padding-bottom: .15rem; border-bottom: 1px solid #a6a59c; font-size: .9rem }
+    .row { display: grid; grid-template-columns: minmax(6rem, 30%) minmax(0, 1fr); gap: .7rem; padding: .3rem 0; border-bottom: 1px solid #e9e7e0 }
+    dd { font-weight: 550; overflow-wrap: anywhere }
+    footer { margin-top: 1rem }
+    .print-note { display: none }
+    @page { size: letter; margin: .6in .65in }
+    @media print {
+      body { background: white; color: black; font: 11pt/1.25 Arial, sans-serif }
+      main { padding: 0; width: 100% }
+      .controls, form, footer { display: none }
+      article { border: 0; padding: 0; margin: 0 }
+      h2 { font-size: 17pt; margin: 2pt 0 }
+      h3 { font-size: 11pt; margin: 10pt 0 0 }
+      .row { display: block; padding: 3pt 0; break-inside: avoid }
+      dt, dd { display: inline; font-weight: normal }
+      dt::after { content: " " }
+      dd { margin-left: .5em }
+      .print-note { display: block; white-space: pre-wrap; overflow-wrap: anywhere }
+    }
+  </style>
+  <script src="note.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="controls">
+      <h1>Practice pickup ticket</h1>
+      <p class="intro">Try a driver note on a fictional active load. With the WBP badge enabled, tap Print, add a note in WBP, then return to this tab.</p>
+      <button type="button" class="primary" onclick="window.print()">Print water ticket</button>
+    </header>
+
+    <form id="note_form" autocomplete="off">
+      <label for="driver_note">Notes</label>
+      <p class="hint" id="note_hint">Use a practice note. It saves in this browser tab.</p>
+      <textarea id="driver_note" aria-describedby="note_hint" rows="2" maxlength="8000"></textarea>
+      <button type="submit" class="secondary">Save note</button>
+      <span role="status" id="note_status"></span>
+    </form>
+
+    <article aria-label="Fictional pickup ticket">
+      <header>
+        <p>Example Review Hauling</p>
+        <h2>TICKET PAPERWORK PACKET</h2>
+        <p>Ticket WBP-PRACTICE-0002</p>
+      </header>
+      <h3>TICKET</h3>
+      <dl>
+        <div class="row"><dt>Ticket Number</dt><dd>WBP-PRACTICE-0002</dd></div>
+        <div class="row"><dt>Customer</dt><dd>Example Operator</dd></div>
+        <div class="row"><dt>Service Type</dt><dd>Production</dd></div>
+        <div class="row"><dt>Stage</dt><dd>Pickup</dd></div>
+        <div class="row"><dt>Driver</dt><dd>Example Driver</dd></div>
+        <div class="row"><dt>Carrier</dt><dd>Example Review Hauling</dd></div>
+        <div class="row"><dt>Truck</dt><dd>DEMO-02</dd></div>
+      </dl>
+      <h3>ROUTE AND TIMES</h3>
+      <dl>
+        <div class="row"><dt>Source</dt><dd>Example West Pad</dd></div>
+        <div class="row"><dt>Destination</dt><dd>Example East Disposal</dd></div>
+        <div class="row"><dt>Ticket start</dt><dd>07:30 CST - 12/05/2026</dd></div>
+        <div class="row"><dt>Ticket end</dt><dd>Not recorded</dd></div>
+      </dl>
+      <h3>MEASUREMENTS</h3>
+      <dl>
+        <div class="row"><dt>Pickup</dt><dd>Tank gauge: top 17 ft / bottom 15 ft 6 in</dd></div>
+        <div class="row"><dt>Drop off</dt><dd>Not recorded</dd></div>
+        <div class="row"><dt>Quantity (bbl)</dt><dd>126</dd></div>
+        <div class="row"><dt>Hours</dt><dd>Not recorded</dd></div>
+      </dl>
+      <section class="print-note"><h3>NOTES</h3><dl><div class="row"><dt>Driver</dt><dd id="print_note"></dd></div></dl></section>
+    </article>
+    <footer><a href="packet.pdf">Original pickup PDF</a> · <a href="../../">Practice instructions</a></footer>
+  </main>
+</body>
+</html>
