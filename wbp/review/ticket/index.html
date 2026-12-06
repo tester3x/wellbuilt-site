@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WellBuilt sample water ticket WBP-REVIEW-0001</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f5f3ed; color: #202424; font: 1rem/1.5 system-ui, sans-serif }
+    main { width: min(100%, 46rem); margin: auto; padding: 1.25rem 1rem 3rem }
+    .controls { padding: .75rem 0 1.5rem }
+    h1, h2, h3, p { margin: 0 }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); letter-spacing: -.035em }
+    .controls p { max-width: 38rem; margin: .5rem 0 1rem }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem }
+    button { background: #503b12; color: white; border: 0; border-radius: .45rem; padding: .85rem 1.25rem; font: 650 1rem system-ui, sans-serif; cursor: pointer }
+    a { color: #5c4314; text-underline-offset: .16em }
+    a:focus-visible, button:focus-visible { outline: 3px solid #086f8e; outline-offset: 3px }
+    article { background: white; border: 1px solid #cccac1; border-radius: .6rem; padding: clamp(1rem, 4vw, 2rem); margin: 0 0 1.2rem }
+    .masthead { border-bottom: 3px solid #695020; padding-bottom: .9rem }
+    h2 { font-size: 1.45rem; line-height: 1.25; margin: .18rem 0 .35rem }
+    .carrier { font-weight: 650 }
+    .ticket-id { font-variant-numeric: tabular-nums }
+    h3 { margin-top: 1rem; padding-bottom: .15rem; border-bottom: 1px solid #a6a59c; font-size: .92rem; letter-spacing: .04em }
+    dl { margin: 0 }
+    .row { display: grid; grid-template-columns: minmax(6rem, 31%) minmax(0, 1fr); gap: .7rem; padding: .33rem 0; border-bottom: 1px solid #e9e7e0; break-inside: avoid }
+    dt { color: #404641 }
+    dd { margin: 0; overflow-wrap: anywhere; font-weight: 550 }
+    .attachment p { margin-top: .8rem }
+    footer { font-size: .93rem; margin-top: 1.5rem }
+    @page { size: letter; margin: .55in .65in }
+    @media print {
+      body { background: white; color: black; font: 11pt/1.28 Arial, sans-serif }
+      main { padding: 0; margin: 0; width: 100% }
+      .controls, footer { display: none }
+      article { border: 0; padding: 0; margin: 0; border-radius: 0 }
+      article + article { break-before: page }
+      .masthead { border-color: black; padding-bottom: 7pt }
+      h2 { font-size: 17pt; margin: 2pt 0 }
+      h3 { font-size: 11pt; margin-top: 10pt; letter-spacing: 0 }
+      .row { display: block; padding: 3pt 0 }
+      dt, dd { display: inline; color: black; font-weight: normal }
+      dt::after { content: " " }
+      dd { margin-left: .5em }
+      .attachment p { margin-top: 10pt }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="controls">
+      <h1>WellBuilt sample water ticket</h1>
+      <p>Practice with this fictional completed load. The packet includes the water ticket and an inspection sheet. Leave your printer disconnected to explore the previews.</p>
+      <div class="actions">
+        <button type="button" onclick="window.print()">Print water ticket</button>
+        <a href="packet.pdf">Open the two-page PDF</a>
+      </div>
+    </header>
+
+    <article aria-label="Sample water ticket">
+      <header class="masthead">
+        <p class="carrier">Example Review Hauling</p>
+        <h2>TICKET PAPERWORK PACKET</h2>
+        <p class="ticket-id">Ticket WBP-REVIEW-0001</p>
+      </header>
+
+      <h3>TICKET</h3>
+      <dl>
+        <div class="row"><dt>Ticket Number</dt><dd>WBP-REVIEW-0001</dd></div>
+        <div class="row"><dt>Customer</dt><dd>Example Operator</dd></div>
+        <div class="row"><dt>Service Type</dt><dd>Production</dd></div>
+        <div class="row"><dt>Driver</dt><dd>Example Driver</dd></div>
+        <div class="row"><dt>Carrier</dt><dd>Example Review Hauling</dd></div>
+        <div class="row"><dt>Truck</dt><dd>DEMO-01</dd></div>
+        <div class="row"><dt>Trailer</dt><dd>DEMO-T1</dd></div>
+      </dl>
+      <h3>ROUTE AND TIMES</h3>
+      <dl>
+        <div class="row"><dt>Source</dt><dd>Example North Pad</dd></div>
+        <div class="row"><dt>Destination</dt><dd>Example South Disposal</dd></div>
+        <div class="row"><dt>Ticket start</dt><dd>08:00 CST - 12/04/2026</dd></div>
+        <div class="row"><dt>Ticket end</dt><dd>09:30 CST - 12/04/2026</dd></div>
+      </dl>
+      <h3>MEASUREMENTS</h3>
+      <dl>
+        <div class="row"><dt>Pickup</dt><dd>Tank gauge: top 18 ft 6 in / bottom 17 ft 1 in</dd></div>
+        <div class="row"><dt>Drop off</dt><dd>140 bbl (driver estimate)</dd></div>
+        <div class="row"><dt>Quantity (bbl)</dt><dd>140</dd></div>
+        <div class="row"><dt>Hours</dt><dd>1.5 hr</dd></div>
+      </dl>
+      <h3>NOTES</h3>
+      <dl>
+        <div class="row"><dt>Driver</dt><dd>Synthetic practice load. Do not bill.</dd></div>
+      </dl>
+    </article>
+
+    <article aria-label="Sample inspection attachment" class="attachment">
+      <header class="masthead">
+        <div class="carrier">Example Review Hauling</div>
+        <h2>PRE-TRIP INSPECTION</h2>
+        <div class="ticket-id">Ticket WBP-REVIEW-0001</div>
+      </header>
+      <h3>VEHICLE CHECK</h3>
+      <dl>
+        <div class="row"><dt>Vehicle</dt><dd>DEMO-01</dd></div>
+        <div class="row"><dt>Inspector</dt><dd>Example Driver</dd></div>
+        <div class="row"><dt>Lights</dt><dd>Checked</dd></div>
+        <div class="row"><dt>Tires</dt><dd>Checked</dd></div>
+        <div class="row"><dt>Hoses</dt><dd>Checked</dd></div>
+      </dl>
+      <p>WellBuilt created this fictional inspection sheet for the sample packet.</p>
+    </article>
+    <footer><a href="../">Printing instructions for this sample</a></footer>
+  </main>
+</body>
+</html>
